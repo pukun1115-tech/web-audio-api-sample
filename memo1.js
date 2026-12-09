@@ -1,9 +1,9 @@
-/** @type {AudioContext | null} */
+/** @type {AudioContext | webkitAudioContext | null} */
 let audio_ctx = null;
 
 function play_audio() {
     if (audio_ctx === null) {
-        audio_ctx = new AudioContext();
+        audio_ctx = new (AudioContext || webkitAudioContext)();
     }
     if (audio_ctx.state === "suspended") {
         await audio_ctx.resume();
@@ -25,6 +25,6 @@ function play_audio() {
     osc.stop(audio_ctx.currentTime + 1);
 }
 
-window.addEventListener("click", () => {
+document.addEventListener("click", () => {
     play_audio();
 });

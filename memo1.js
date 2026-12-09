@@ -1,7 +1,7 @@
 /** @type {AudioContext | webkitAudioContext | null} */
 let audio_ctx = null;
 
-function play_audio() {
+async function play_audio() {
     if (audio_ctx === null) {
         audio_ctx = new (AudioContext || webkitAudioContext)();
     }

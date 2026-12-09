@@ -1,14 +1,14 @@
 /** @type {AudioContext} */
 const audio_ctx = new AudioContext();
 /** @type {Record<string, AudioBuffer>} */
-const sound_buffers = {};
+const audio_buffers = {};
 
 /**
  * @param {string} name
  * @param {string} path
  * @returns {Promise<AudioBuffer>}
  */
-async function load_sound(name, path) {
+async function load_audio(name, path) {
     const response = await fetch(path);
     if (!response.ok) {
         throw new Error(`Failed to fetch audio from "${path}": ${response.status} ${response.statusText}`);
@@ -17,15 +17,15 @@ async function load_sound(name, path) {
     const array_buffer = await response.arrayBuffer();
     const buffer = await audio_ctx.decodeAudioData(array_buffer);
 
-    sound_buffers[name] = buffer;
+    audio_buffers[name] = buffer;
     return buffer;
 }
 
 /**
  * @param {string} name
  */
-function play_sound(name) {
-    const buffer = sound_buffers[name];
+function play_audio(name) {
+    const buffer = audio_buffers[name];
     if (buffer === undefined) {
         return;
     }

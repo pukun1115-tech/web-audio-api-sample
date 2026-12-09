@@ -20,3 +20,20 @@ async function load_sound(name, path) {
     sound_buffers[name] = buffer;
     return buffer;
 }
+
+/**
+ * @param {string} name
+ */
+function play_sound(name) {
+    const buffer = sound_buffers[name];
+    if (buffer === undefined) {
+        return;
+    }
+
+    const source = audio_ctx.createBufferSource();
+    source.buffer = buffer;
+
+    source.connect(audio_ctx.destination);
+
+    source.start(0);
+}

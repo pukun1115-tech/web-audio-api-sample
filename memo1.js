@@ -25,6 +25,6 @@ function play_audio() {
     osc.stop(audio_ctx.currentTime + 1);
 }
 
-document.addEventListener("click", () => {
+document.getElementById("play").addEventListener("click", () => {
     play_audio();
 });

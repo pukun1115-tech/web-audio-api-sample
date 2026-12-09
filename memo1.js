@@ -6,7 +6,7 @@ function play_audio() {
         audio_ctx = new AudioContext();
     }
     if (audio_ctx.state === "suspended") {
-        audio_ctx.resume();
+        await audio_ctx.resume();
     }
 
     const osc = audio_ctx.createOscillator();

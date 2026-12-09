@@ -1,7 +1,10 @@
-/** @type {AudioContext} */
-const audio_ctx = new AudioContext();
+/** @type {AudioContext | null} */
+let audio_ctx = null;
 
 function play_audio() {
+    if (audio_ctx === null) {
+        audio_ctx = new AudioContext();
+    }
     if (audio_ctx.state === "suspended") {
         audio_ctx.resume();
     }

@@ -5,6 +5,21 @@ function play_audio() {
     if (audio_ctx.state === "suspended") {
         audio_ctx.resume();
     }
+
+    const osc = audio_ctx.createOscillator();
+    const gain = audio_ctx.createGain();
+
+    //"sine" | "square" | "sawtooth" | "triangle"
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(440, audio_ctx.currentTime);
+
+    gain.gain.setValueAtTime(1.0, audio_ctx.currentTime);
+
+    osc.connect(gain);
+    gain.connect(audio_ctx.destination);
+
+    osc.start();
+    osc.stop(audio_ctx.currentTime + 1);
 }
 
 window.addEventListener("click", () => {

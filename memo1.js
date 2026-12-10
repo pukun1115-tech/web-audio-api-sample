@@ -25,6 +25,6 @@ async function play_audio() {
     osc.stop(audio_ctx.currentTime + 1);
 }
 
-document.getElementById("play").addEventListener("click", () => {
+document.getElementById("play").addEventListener("pointerdown", () => {
     play_audio();
 });

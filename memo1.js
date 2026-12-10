@@ -3,7 +3,7 @@ let audio_ctx = null;
 
 async function play_audio() {
     if (audio_ctx === null) {
-        audio_ctx = new (AudioContext || webkitAudioContext)();
+        audio_ctx = new AudioContext();
     }
     if (audio_ctx.state === "suspended") {
         await audio_ctx.resume();

@@ -9,20 +9,22 @@ async function play_audio() {
         await audio_ctx.resume();
     }
 
+    const now = audio_ctx.currentTime();
+
     const osc = audio_ctx.createOscillator();
     const gain = audio_ctx.createGain();
 
     //"sine" | "square" | "sawtooth" | "triangle"
     osc.type = document.getElementById("wave").value;
-    osc.frequency.setValueAtTime(440, audio_ctx.currentTime);
+    osc.frequency.setValueAtTime(440, now);
 
-    gain.gain.setValueAtTime(1.0, audio_ctx.currentTime);
+    gain.gain.setValueAtTime(1.0, now);
 
     osc.connect(gain);
     gain.connect(audio_ctx.destination);
 
     osc.start();
-    osc.stop(audio_ctx.currentTime + 1);
+    osc.stop(now + 4);
 }
 
 document.getElementById("play").addEventListener("pointerdown", () => {

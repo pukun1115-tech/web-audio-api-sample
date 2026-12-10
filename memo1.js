@@ -13,7 +13,7 @@ async function play_audio() {
     const gain = audio_ctx.createGain();
 
     //"sine" | "square" | "sawtooth" | "triangle"
-    osc.type = "square";
+    osc.type = document.getElementById("wave").value;
     osc.frequency.setValueAtTime(440, audio_ctx.currentTime);
 
     gain.gain.setValueAtTime(1.0, audio_ctx.currentTime);

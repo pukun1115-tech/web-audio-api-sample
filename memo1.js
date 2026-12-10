@@ -9,7 +9,7 @@ async function play_audio() {
         await audio_ctx.resume();
     }
 
-    const now = audio_ctx.currentTime();
+    const now = audio_ctx.currentTime;
 
     const osc = audio_ctx.createOscillator();
     const gain = audio_ctx.createGain();
